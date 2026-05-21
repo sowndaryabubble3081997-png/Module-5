@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 async function connectWithDB() {
   try {
-    const connection = await mongoose.connect("mongodb://localhost:27017/Module-5");
+    const connection = await mongoose.connect(process.env.MONGO_URI);
 
     console.log(`DB CONNECTED: ${connection.connection.host}`);
   } catch (error) {
