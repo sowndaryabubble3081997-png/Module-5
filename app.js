@@ -1,44 +1,37 @@
-const express= require("express");
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
+const logger = require("morgan");
+const path = require("path");
 
-//import routers
- const userRouter = require("./src/routers/User.route");
-const ProductRouter = require("./src/routers/Product.route");
-
-// Server creation or app config
-const app=express();
-//morgan
-const logger= require("morgan");
+// Import routers
 const UserRouter = require("./src/routers/User.route");
-const OrderRouter = require("./src/routers/Order.route");
-const DashboardRouter = require("./src/routers/Dashboard.route");
+const AdminRouter = require("./src/routers/Admin.route");
+const Taskrouter = require("./src/routers/Task.route");
+const Projectrouter = require("./src/routers/Project.route");
 
-// cors Middleware
-// Allow requests from your React frontend
-app.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true
-}));
+const app = express();
 
-//App Level middleware
+app.use(cors());
+
 app.use(logger("dev"));
-app.use(express.json());// body parser for conversion
+app.use(express.json());
 
-//Router Middleware 
-app.use("/api/product",ProductRouter);
-app.use("/api/UserAccounts",UserRouter);
-app.use("/api/OrderDetails",OrderRouter);
-app.use("/api/Dashboard",DashboardRouter);
+// Serve uploaded project images
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
 
+// Router Middleware
+app.use("/api/UserAccounts", UserRouter);
+app.use("/api/admin", AdminRouter);
+app.use("/api/Task", Taskrouter);
+app.use("/api/Project", Projectrouter);
 
+app.listen(8000, () => {
+  console.log(
+    "Server is running on port 8000. Welcome to the Express app..."
+  );
+});
 
-
-
-
-
-//  app.listen(8000,()=>{
-//      console.log("server is running on port 8000 welcome to express app....");
-    
-// });
-module.exports=app;
-//http://localhost:8000/api/product/create-product
+module.exports = app;

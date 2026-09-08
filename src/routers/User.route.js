@@ -1,51 +1,83 @@
 const express = require("express");
-const UserRouter = express.Router();
-console.log("user  request recived......");
 
-//Import Model
-const User = require("../Models/User.Model");
-const Account=require("../Models/User.Model")
+const {
+  createUser,
+  LoginUser,
+  LogoutUser,
+  getProfile,
+  getAllProfiles,
+  updatePasswordById,
+  updateLastActive,
+} = require("../Controllers/User.controller");
 
-//Imports
-const UserController = require("../Controllers/User.controller");
+const userAuth = require("../Middleware/auth");
 
-// middleware
-const requireAuth = require("../Middleware/auth");
+const Userrouter = express.Router();
 
-// //Route Paths
-// /*
-// @route -/user/create-Account
-// @accesss- public
-// @controller -createAccount
-//  */
+// =====================================================
+// CREATE USER
+// =====================================================
 
-// Public Router
-UserRouter.post("/create-Account", UserController.createAccount);
-
-UserRouter.post("/Log-in", UserController.LoginUser);
-
-//private Router
-
-UserRouter.get(
-  "/get-profile",
-  requireAuth,
-  // requireRole("admin"),
-  UserController.getUserProfile,
+Userrouter.post(
+  "/create-Account",
+  createUser
 );
 
-// /*
-// @Route - /user/get-All-Profiles ,
-// @Access - Private
-// @Controller - getAllProfiles
-// */
-//http:localhost:8000/api/UserAccounts/get-All-Profiles
-UserRouter.get("/get-All-Profiles", UserController.getAllProfiles);
+// =====================================================
+// USER LOGIN
+// =====================================================
 
-// /*
-// @Route-/user/update-PasswordById,
-// @Access-Private
-// @Controller-updatePasswordById
+Userrouter.post(
+  "/Log-in",
+  LoginUser
+);
 
-UserRouter.put("/update-PasswordById", UserController.updatePasswordById);
+// =====================================================
+// USER LOGOUT
+// =====================================================
 
-module.exports = UserRouter;
+Userrouter.post(
+  "/logout",
+  userAuth,
+  LogoutUser
+);
+
+// =====================================================
+// GET LOGGED-IN USER PROFILE
+// =====================================================
+
+Userrouter.get(
+  "/get-profile",
+  userAuth,
+  getProfile
+);
+
+// =====================================================
+// GET ALL USERS
+// =====================================================
+
+Userrouter.get(
+  "/get-All-Profiles",
+  getAllProfiles
+);
+
+// =====================================================
+// UPDATE PASSWORD
+// =====================================================
+
+Userrouter.put(
+  "/update-PasswordById/:id",
+  updatePasswordById
+);
+
+// =====================================================
+// UPDATE USER ACTIVITY
+// =====================================================
+
+Userrouter.put(
+  "/update-last-active",
+  userAuth,
+  updateLastActive
+);
+
+module.exports = Userrouter;

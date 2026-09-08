@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 //import model
 
 const Dashboard= require("../Models/Dashboard.Model");
-const { data } = require("framer-motion/client");
+// const { data } = require("framer-motion/client");
 const Dashboards = require("../Models/Dashboard.Model");
 
 // Create Product

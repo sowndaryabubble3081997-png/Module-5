@@ -1,42 +1,32 @@
-const bcrypt=require("bcryptjs");
-const { data } = require("framer-motion/client");
+const bcrypt = require("bcrypt");
 
+const genHashData = async (password) => {
+  try {
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
 
-//generate hash
-async function genHashData(password) {
-    try{
-        const hash=await bcrypt.hash(password,salt=10);
-        if(!hash){
-            throw new Error("Failed to generate");
-        }
-        return{isError:false,data:hash,message:null}
+    return {
+      isError: false,
+      data: hashedPassword
+    };
+  } catch (error) {
+    return {
+      isError: true,
+      message: error.message
+    };
+  }
+};
 
-    } catch(error){
-        if(error){
-            return {iserror:true,message: error.message};
+const comparePassword = async (plainPassword, hashedPassword) => {
+  try {
+    return await bcrypt.compare(plainPassword, hashedPassword);
+  } catch (error) {
+    console.error("Password comparison error:", error);
+    return false;
+  }
+};
 
-        }
-
-    }
-    
-}
-
-//Verify hash
-async function VerifyHash(password,dbCode) {
-    try{
-        const isVerify= await bcrypt.compare(password,dbCode);
-        if(!isVerify){
-            throw new Error("Failed to verify......");
-        }
-        return isVerify;
-    }
-    catch(error){
-        if(error){
-
-        return {iserror:true,message: error.message};
-        }
-    }
-    
-}
-
-module.exports={genHashData,VerifyHash}
+module.exports = {
+  genHashData,
+  comparePassword
+};
